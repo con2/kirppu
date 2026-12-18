@@ -41,7 +41,7 @@ It consists of a high level guide outlining the steps, example guide that has mo
 
 ### High level guide
 
-1. Install Python >= 3.11.
+1. Install Python >= 3.12.
 2. Clone Kirppu.
 3. Create virtualenv and install Python dependencies with `make venv`,
    OR running [uv](https://github.com/astral-sh/uv/) with `uv sync --extra dev --frozen`,
