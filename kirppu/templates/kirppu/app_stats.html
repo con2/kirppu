@@ -196,17 +196,12 @@
             whiteList: popoverWhitelist
         });
     });
-    function typePopup(url) {
-        window.open(url, "kirppuTypeStats",
-            "menubar=false,location=false,height=450px,width=800px");
-        return false;
-    }
     </script>
 
 
 
     <h2>{% trans "Number of items:" %}</h2>
-    <table class="table table-striped sum_table_below sum_table_right">
+    <table class="table table-striped sum_table_below sum_table_right" id="num_table">
         <tr>
             <th></th>
             {% with number_of_items|first as row %}
@@ -217,7 +212,7 @@
         </tr>
         {% for row in number_of_items %}
              <tr>
-                 <th>{% if row.key != "sum" %}<a onclick='return typePopup("{% url "kirppu:type_stats_view" event_slug=event_slug type_id=row.key %}")' href="{% url "kirppu:type_stats_view" event_slug=event_slug type_id=row.key %}">{{ row.name }}</a>
+                 <th>{% if row.key != "sum" %}<a href="{% url "kirppu:type_stats_view" event_slug=event_slug type_id=row.key %}">{{ row.name }}</a>
                  {% else %}{{ row.name }}{% endif %}</th>
                  {% for col in row.property_values %}
                     <td>{{ col|safe }}</td>
@@ -225,6 +220,20 @@
             </tr>
         {% endfor %}
     </table>
+    <script type="application/javascript">
+        (function() {
+            const links = document.querySelectorAll("#num_table th a");
+            links.forEach((e) => {
+                const url = e.href;
+                e.onclick = function (event) {
+                    event.preventDefault();
+                    window.open(url, "kirppuTypeStats",
+                        "menubar=false,location=false,height=450px,width=800px");
+                    return false;
+                };
+            });
+        })();
+    </script>
 
     <h2>{% trans "Sum of prices:" %}</h2>
     <table class="table table-striped sum_table_below sum_table_right">

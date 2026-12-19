@@ -198,11 +198,26 @@
                         </tbody>
                     </table>
                     <hr/>
-                    <ul>
-                        <li>{% trans "Success:" %} <button class="btn btn-sm btn-link" onclick="UtilSound.success.play()"><span class="glyphicon glyphicon-volume-up"> </span></button></li>
-                        <li>{% trans "Question:" %} <button class="btn btn-sm btn-link" onclick="UtilSound.question.play()"><span class="text-info glyphicon glyphicon-volume-up"> </span></button></li>
-                        <li>{% trans "Error:" %} <button class="btn btn-sm btn-link" onclick="UtilSound.error.play()"><span class="text-info glyphicon glyphicon-volume-up"> </span></button></li>
+                    <ul id="help-sounds">
+                        <li>{% trans "Success:" %} <button class="btn btn-sm btn-link" data-snd="success"><span class="glyphicon glyphicon-volume-up"> </span></button></li>
+                        <li>{% trans "Question:" %} <button class="btn btn-sm btn-link" data-snd="question"><span class="glyphicon glyphicon-volume-up"> </span></button></li>
+                        <li>{% trans "Error:" %} <button class="btn btn-sm btn-link" data-snd="error"><span class="glyphicon glyphicon-volume-up"> </span></button></li>
                     </ul>
+                    <script type="application/javascript">
+                        (function() {
+                            const ul = document.querySelectorAll("#help-sounds li button");
+                            ul.forEach((e) => {
+                                const snd = e.getAttribute("data-snd");
+                                if (UtilSound.hasOwnProperty(snd)) {
+                                    e.onclick = function () {
+                                        UtilSound[snd].play();
+                                    };
+                                } else {
+                                    e.style = "color: gray;";
+                                }
+                            });
+                        })();
+                    </script>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-primary" data-dismiss="modal">{% trans "Close" %}</button>

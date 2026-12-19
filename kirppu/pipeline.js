@@ -38,6 +38,12 @@ module.exports.css = {
         ],
         "output_filename": "event_management.css",
     },
+    'admin': {
+        "source_filenames": [
+            "css/admin.css",
+        ],
+        "output_filename": "admin.css",
+    }
 };
 
 module.exports.js = {

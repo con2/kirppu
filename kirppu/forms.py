@@ -30,6 +30,12 @@ from .utils import StaticText, model_dict_fn
 LOG = logging.getLogger(__name__)
 
 
+class _AdminMedia:
+    css = {
+        "all": ["kirppu/css/admin.css"]
+    }
+
+
 class ClerkGenerationForm(forms.Form):
     event = forms.ModelChoiceField(Event.objects.all())
     count = forms.IntegerField(
@@ -198,11 +204,12 @@ class UITextForm(forms.ModelForm):
         widgets = {
             "text": forms.Textarea(attrs={"cols": 100}),
         }
+    Media = _AdminMedia
 
     format_help = StaticText(
         label=_("Text formatting"),
         text=(
-            mark_safe('<div style="float: left; white-space: pre-line;">'),
+            mark_safe('<div class="md-help-container">'),
             _("The text is formatted with standard Markdown syntax. Quick reference:"),
             "\n",
             mark_safe(_("""\
@@ -222,7 +229,7 @@ class UITextForm(forms.ModelForm):
  registration.end.datetime, registration.end.date, registration.end.time
 &lt;if COND&gt;text&lt;/if&gt;
 &lt;if COND1&gt;text&lt;elif COND2&gt;text&lt;else&gt;text&lt;/if&gt;
-<pre style="padding-left: 0;">
+<pre class="md-help-pre">
 .. vars::
    :VAR: VALUE
    :VAR: VALUE

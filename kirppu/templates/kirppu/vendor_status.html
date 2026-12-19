@@ -97,7 +97,7 @@
         <h4>{% trans "Unregistered vendor." %}</h4>
     {% endfor %}
 
-    <div style="padding-top: 1em; padding-bottom: 1em;">
+    <div class="as-text-container">
         <hr/>
         <a href="?type=txt" class="btn btn-default btn-sm">{% trans "View as text" %}</a>
     </div>
@@ -230,6 +230,11 @@
         a.pull-right.logout-item.btn {
             display: none;
         }
+    }
+
+    .as-text-container {
+        padding-top: 1em;
+        padding-bottom: 1em;
     }
     </style>
 {% endblock %}

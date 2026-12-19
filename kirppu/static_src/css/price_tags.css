@@ -146,7 +146,8 @@ html, :root {
     position: relative;
 }
 .item_container img.spinner {
-    display: inline-block;
+    /* jq will animate this into inline-block */
+    display: none;
     position: absolute;
     left: 46%;
     top: 8px;

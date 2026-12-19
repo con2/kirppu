@@ -138,11 +138,6 @@ export function account_transfers(data, onRefresh, title) {
 
     return (
         <table className="table table-condensed table-striped stretchy" id="account_transfers">
-            <style>{`
-table.stretchy :where(th, td):not(.stretch) {
-  width: 0;
-  white-space: nowrap;
-}`}</style>
             {caption}
             <thead>
             <tr>

@@ -1,11 +1,7 @@
 {% extends "admin/change_list.html" %}
-{% load i18n admin_urls %}
+{% load i18n admin_urls static %}
 {% block object-tools-items %}
-    <style type="text/css">
-        .field-access_key {
-            font-size: 10px;
-        }
-    </style>
+    <link href="{% static "kirppu/css/admin.css" %}" rel="stylesheet">
 {{ block.super }}
     {% if has_add_permission %}
     {% url opts|admin_urlname:'bulk' as add_bulk_url %}
