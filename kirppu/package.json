@@ -15,7 +15,7 @@
     "@deltablot/malle": "^2.7.0",
     "@rollup/plugin-sucrase": "^4.0.4",
     "bootstrap": "^3.4.1",
-    "cssnano": "^7.0.4",
+    "cssnano": "^10.2.0",
     "dygraphs": "^1.1.1",
     "fancy-log": "^2.0.0",
     "gulp": "^5.0.0",
@@ -36,10 +36,10 @@
       "merge": "2.1.1"
     },
     "gulp-match": {
-      "minimatch": "^10.0"
+      "minimatch": "^11.0"
     }
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=24.24.0"
   }
 }

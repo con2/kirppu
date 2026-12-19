@@ -7,7 +7,7 @@ services:
     build:
       context: .
       dockerfile_inline: |
-        FROM node:20-alpine
+        FROM node:24-alpine
         WORKDIR /usr/src
         RUN addgroup -S -g 11111 build && adduser -S -u 11111 -G build build && \
           mkdir node_modules build && \

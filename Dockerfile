@@ -1,6 +1,6 @@
 # NOTE: This is only an example for production image.
 # Stage 0
-FROM node:20-alpine
+FROM node:24-alpine
 WORKDIR /usr/src/app/kirppu
 
 COPY kirppu/package.json kirppu/package-lock.json ./
