@@ -11,6 +11,5 @@ omit =
     kirppu_project/settings.py
     kirppu_project/local_settings.py
     KirppuVenv/*
-    kompassi_crowd/*
     kompassi_oauth2/*
     private/*

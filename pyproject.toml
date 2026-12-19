@@ -72,7 +72,6 @@ include = [
     "kirppu.*",
     "kirppu_project",
     "kirppuauth.*",
-    "kompassi_crowd",
     "kompassi_oauth2",
 ]
 
