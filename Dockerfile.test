@@ -11,7 +11,7 @@ RUN mkdir /usr/src/build && npm run gulp -- --dest /usr/src/build --type product
 
 
 # Stage 1
-FROM python:3.14
+FROM python:3.14-slim
 WORKDIR /usr/src/app
 
 # Full gettext needed for compilemessages (msgcat)
