@@ -4,6 +4,7 @@
 
 {% block head %}
     {{ block.super }}
+    <link href="{% static "kirppu/css/checkout.css" %}" rel="stylesheet">
     <script src="{% static "kirppu/js/checkout.js" %}"></script>
     <script src="{% static "kirppu/js/dygraph-combined.js" %}"></script>
 
@@ -81,6 +82,10 @@
     <script>
     $(document).ready(function() {
         setupAjax();
+        function dateValueFormatter(e, opts) {
+            const v = e - e%1000; // drop milliseconds
+            return Dygraph.dateString_(v, opts('labelsUTC'))
+        }
 
         const g1 = new Dygraph(
                 document.getElementById("graph1"),
@@ -97,7 +102,7 @@
                     },
                     axes: {
                         x: {
-                            valueFormatter: Dygraph.dateValueFormatter,
+                            valueFormatter: dateValueFormatter,
                             axisLabelFormatter: Dygraph.dateAxisLabelFormatter,
                             ticker: Dygraph.dateTicker
                         }
@@ -132,7 +137,7 @@
                     },
                     axes: {
                         x: {
-                            valueFormatter: Dygraph.dateValueFormatter,
+                            valueFormatter: dateValueFormatter,
                             axisLabelFormatter: Dygraph.dateAxisLabelFormatter,
                             ticker: Dygraph.dateTicker
                         }

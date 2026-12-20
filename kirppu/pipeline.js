@@ -29,6 +29,7 @@ module.exports.css = {
         "source_filenames": [
             "css/checkout.css",
             "css/table_row_auto_numbering.css",
+            "!dygraphs/dist/dygraph.css",
         ],
         "output_filename": "checkout.css",
     },
@@ -149,8 +150,8 @@ module.exports.js = {
     },
     'dygraph': {
         "source_filenames": [
-            "!dygraphs/dygraph-combined-dev.js",
-            "!dygraphs/extras/smooth-plotter.js",
+            "!dygraphs/dist/dygraph.js",
+            "!dygraphs/dist/extras/smooth-plotter.js",
             "js/graph_loader.coffee",
         ],
         "output_filename": "dygraph-combined.js",
