@@ -153,7 +153,8 @@ class @ModeSwitcher
         # the for-loop, forcing own variable per iteration with extra function
         # wrap that is called immediately with current values.
         ((this_, ep) ->
-          item.click(() ->
+          item.click((event) ->
+            event.preventDefault()
             console.log("Changing mode from menu to " + ep.name)
             this_.switchTo(ep)
           )

@@ -132,11 +132,17 @@ class @RefreshButton
 
 
 @addEnableCheck = () ->
-  $(".check_enabled a").each((index, element) ->
+  $(".check_enabled").each((index, cElement) ->
+    container = $(cElement)
+    element = container.find("a")
     # Replace href of the 'a' element with dummy.
-    target = element.href
-    element.href = "javascript:void(0)"
-    $(element).data("link-target", target)
+    target = element.attr("href")
+    element.attr("href", "#")
+    element.data("link-target", target)
+    element.click((event) =>
+      if (container.hasClass("disabled"))
+        event.preventDefault()
+    )
   )
 
 @setCheckedLinkEnabled = (link, enabled) ->
@@ -147,7 +153,7 @@ class @RefreshButton
   if enabled
     theLink.attr("href", theLink.data("link-target"))
   else
-    theLink.attr("href", "javascript:void(0)")
+    theLink.attr("href", "#")
 
 
 # PrintF-style formatter that actually formats just replacements.
