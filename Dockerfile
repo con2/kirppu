@@ -14,12 +14,16 @@ RUN mkdir /usr/src/build && npm run gulp -- --dest /usr/src/build --type product
 
 
 # Stage 1
-FROM python:3.13
+FROM python:3.14-slim
 WORKDIR /usr/src/app
 
+# Full gettext needed for compilemessages (msgcat)
+# libpq-dev and gcc needed for psycopg
 RUN apt-get update && \
-    apt-get -y install gettext && \
-    mkdir -p /usr/src/app/kirppu && \
+    apt-get -y --no-install-recommends install gettext && \
+    apt-get -y install libpq-dev gcc
+
+RUN mkdir -p /usr/src/app/kirppu && \
     groupadd -r kirppu && \
     useradd -r -g kirppu kirppu
 
