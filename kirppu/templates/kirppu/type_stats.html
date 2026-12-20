@@ -6,6 +6,7 @@
 
 {% block head %}
     <link href="{% static "kirppu/css/general.css" %}" rel="stylesheet">
+    <link href="{% static "kirppu/css/checkout.css" %}" rel="stylesheet">
     <script src="{% static "kirppu/js/general.js" %}"></script>
     <script src="{% static "kirppu/js/checkout.js" %}"></script>
     <script src="{% static "kirppu/js/dygraph-combined.js" %}"></script>
@@ -59,6 +60,10 @@
     <script>
     $(document).ready(function() {
         setupAjax();
+        function dateValueFormatter(e, opts) {
+            const v = e - e%1000; // drop milliseconds
+            return Dygraph.dateString_(v, opts('labelsUTC'))
+        }
 
         const graphColors = ["rgb(102,128,0)", "rgb(0,51,128)", "rgb(0,128,51)", "rgb(102,0,128)"];
         const g2 = new Dygraph(
@@ -80,7 +85,7 @@
                     },
                     axes: {
                         x: {
-                            valueFormatter: Dygraph.dateValueFormatter,
+                            valueFormatter: dateValueFormatter,
                             axisLabelFormatter: Dygraph.dateAxisLabelFormatter,
                             ticker: Dygraph.dateTicker
                         }

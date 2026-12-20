@@ -211,6 +211,12 @@
     display: none;
 }
 
+.dimnote {
+    margin-top: 10cm;
+    color: lightgray;
+    border-top: 1px lightgray dashed;
+}
+
 @media screen, projection, handheld {
 
 }

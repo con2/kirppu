@@ -4,9 +4,6 @@ import {Options, PriceField} from './form_fields.jsx';
 export default function render({item_types, item_states, price_step, CURRENCY}) {
     return (
         <form role="form" className="form-horizontal item-search-form">
-            <style>
-                {"form.item-search-form select { height: 9.5em; }"}
-            </style>
             <div className="form-group">
                 <label htmlFor="item_search_input" className="control-label col-sm-3">{gettext("Name / Bar code")}</label>
                 <div className="input-group col-sm-9">

@@ -44,9 +44,7 @@ def load_text(context: template.Context, id_: str) -> str:
     except UIText.DoesNotExist:
         if settings.DEBUG:
             return format_html(
-                '<span style="background-color: lightyellow;'
-                ' color: black;'
-                ' border: 1px solid gray;">'
+                '<span class="missing-text">'
                 'Missing text {0}.</span>',
                 id_
             )

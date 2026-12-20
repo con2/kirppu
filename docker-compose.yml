@@ -7,7 +7,7 @@ services:
     build:
       context: .
       dockerfile_inline: |
-        FROM node:20-alpine
+        FROM node:24-alpine
         WORKDIR /usr/src
         RUN addgroup -S -g 11111 build && adduser -S -u 11111 -G build build && \
           mkdir node_modules build && \
@@ -28,8 +28,11 @@ services:
     build:
       context: .
       dockerfile_inline: |
-        FROM python:3.13
+        FROM python:3.14-slim
         WORKDIR /usr/src
+        RUN apt-get update && \
+          apt-get -y --no-install-recommends install gettext && \
+          apt-get -y install libpq-dev gcc
         RUN groupadd -r kirppu && useradd -r -g kirppu kirppu
         COPY requirements-production.txt requirements-dev.txt ./
         RUN python -m venv venv

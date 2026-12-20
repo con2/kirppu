@@ -1,6 +1,6 @@
 {% load i18n static kirppu_tags %}
 <script src="{% static "kirppu/js/terms.js" %}"></script>
-<form id="terms-form" method="post" class="form-horizontal hidden hidden-print" style="width: 19cm">
+<form id="terms-form" method="post" class="form-horizontal hidden hidden-print">
     <div class="panel panel-default">
         <div class="panel-heading">
             <h3 class="panel-title">{% trans "Terms of use" %}</h3>
@@ -86,6 +86,11 @@
         );
     </script>
 </form>
+<style>
+    #terms-form {
+        width: 19cm;
+    }
+</style>
 {% if not terms_accepted %}
 <style id="terms-style">
     *[data-require-terms=true] {

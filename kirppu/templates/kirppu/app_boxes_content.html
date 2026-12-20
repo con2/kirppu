@@ -20,7 +20,7 @@
 
         <div class="box_content_table_page box_content_page">
             <div class="box_content_number"></div>
-            <div class="box_content_table_page_header" style="">
+            <div class="box_content_table_page_header">
                 <div class="box_description">{{ box.description }}</div>
                 <div class="box_content_table_page_instructions" ><div>{% trans "Buyer!" %}</div>{% trans "Note the ← number for checkout." %}</div>
                 <div class="box_price">{% spaceless %}
@@ -37,8 +37,7 @@
 
             {% include 'kirppu/app_items_item.html' with controls_enabled=False code=item.code vendor_id=box.get_vendor_id tag_type="short" item_type=item.get_itemtype_display locked=True %}
 
-            <div class="row" style="height: 10cm;"></div>
-            <div class="row" style="color: lightgray; border-top: 1px lightgray dashed;">
+            <div class="row dimnote">
                 {% blocktrans trimmed %}
                     This paper is attached to the box. The empty rectangle above is filled
                     by clerk when this box is brought to the market.

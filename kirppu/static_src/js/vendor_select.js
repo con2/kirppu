@@ -89,11 +89,12 @@
         }
     }
 
-    window.changeVendor = select_handler;
     window.setNewVendorUrl = function(url) {
         if (new_vendor_url == null) {
             new_vendor_url = url;
         }
     };
-
+    $(document).ready(function () {
+        $("#vendor-select").on("change", select_handler);
+    });
 })();

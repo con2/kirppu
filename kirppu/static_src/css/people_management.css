@@ -30,3 +30,7 @@ th.button-cell {
     white-space: nowrap;
     visibility: hidden;
 }
+
+#signup-body {
+    margin-bottom: 3em;
+}

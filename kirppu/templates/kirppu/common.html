@@ -23,7 +23,7 @@
                 <span class="icon-bar"></span>
             </button>
         {% endblock %}
-            <a class="navbar-brand" href="{% block frontpage_url %}javascript:void(0);{% endblock %}">Kirppu</a>
+            <a class="navbar-brand" href="{% block frontpage_url %}#{% endblock %}">Kirppu</a>
         </div>
         <div class="collapse navbar-collapse">
             <ul class="nav navbar-nav" id="navigation">
@@ -38,7 +38,7 @@
                         {% csrf_token %}
                         <label class="form-control-static" for="language-selector"><span class="glyphicon glyphicon-flag"></span></label>
                         <div class="form-group">
-                            <select class="form-control" name="language" id="language-selector" onchange="document.getElementById('language-form').submit();">
+                            <select class="form-control" name="language" id="language-selector">
                                 {% for lang in languages %}
                                     <option{% if lang.code == LANGUAGE_CODE %} selected="selected"{% endif %} value="{{ lang.code }}">{{ lang.name_local }}</option>
                                 {% endfor %}
@@ -46,6 +46,11 @@
                         </div>
                     </form>
                 </li>
+                <script type="application/javascript">
+                    document.getElementById("language-selector").onchange = function () {
+                        document.getElementById('language-form').submit();
+                    };
+                </script>
                 {% endif %}
 
             </ul>

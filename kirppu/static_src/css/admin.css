@@ -1,0 +1,10 @@
+.app-kirppu.model-uitext.change-form div.md-help-container {
+    float: left;
+    white-space: pre-line;
+}
+.app-kirppu.model-uitext.change-form pre.md-help-pre {
+    padding-left: 0;
+}
+.app-kirppu.model-clerk.change-list .field-access_key {
+    font-size: 10px;
+}

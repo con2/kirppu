@@ -50,16 +50,8 @@ function Row({item, index, hide_status, extra_col}) {
 
 
 export default function render({items, extra_col, hide_status, time, caption, sum, hidePrint, id}) {
-    return [
-        <style type="text/css">
-            .table-condensed > thead > tr > th,
-            .table-condensed > tbody > tr > th,
-            .table-condensed > thead > tr > td,
-            .table-condensed > tbody > tr > td {"{"}
-                padding: 2px;
-            {"}"}
-        </style>,
-        <table className={"table table-striped table-hover table-condensed" + (hidePrint ? " hidden-print" : "")}
+    return (
+        <table className={"table table-striped table-hover table-condensed table-extracondensed" + (hidePrint ? " hidden-print" : "")}
                id={id}>
             {caption && <caption className="h3">{caption}</caption>}
             {time && <caption>{dateTime(time)}</caption>}
@@ -90,5 +82,5 @@ export default function render({items, extra_col, hide_status, time, caption, su
             {items && items.length && <Total sum={sum} extra_col={extra_col} hide_status={hide_status}/>}
             </tbody>
         </table>
-    ]
+    )
 }

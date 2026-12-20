@@ -25,7 +25,7 @@
                 <div class="item_vendor_id">{{ vendor_id }}</div>
             {% endif %}
         </div>
-        <img src="{% static "kirppu/img/roller.gif" %}" class="spinner" style="display: none;" />
+        <img src="{% static "kirppu/img/roller.gif" %}" class="spinner" />
 
         {% if controls_enabled %}
             <button class="item_button_hide" title="{% trans "Permanently remove the item." %}" type="button"><span class="glyphicon glyphicon-remove"></span></button>

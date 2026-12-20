@@ -212,7 +212,7 @@ class Graph
     if not @_graph?
       series = {}
       series[gettext("Frequency")] =
-        plotter: smoothPlotter
+        plotter: smoothPlotter  # TODO: Deprecated global access from 2.2.1
       series[gettext("Normal distribution")] =
         plotter: () ->
 
